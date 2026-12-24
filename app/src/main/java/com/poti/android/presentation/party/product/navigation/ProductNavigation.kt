@@ -1,12 +1,12 @@
 package com.poti.android.presentation.party.product.navigation
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.toRoute
 import com.poti.android.core.analytics.AnalyticsValue
+import com.poti.android.core.common.extension.paddingWithoutBottomBar
 import com.poti.android.core.common.extension.slideComposable
 import com.poti.android.core.navigation.Route
 import com.poti.android.presentation.auth.navigation.navigateToLogin
@@ -66,7 +66,7 @@ fun NavGraphBuilder.productNavGraph(
             onNavigateToPartyCreate = navController::navigateToPartyCreate,
             onNavigateToProductPartyList = navController::navigateToProductPartyList,
             onNavigateToLogin = navController::navigateToLogin,
-            modifier = Modifier.padding(paddingValues),
+            modifier = Modifier.paddingWithoutBottomBar(paddingValues),
         )
     }
     slideComposable<ProductRoute.ProductPartyList> { backStackEntry ->
@@ -80,7 +80,7 @@ fun NavGraphBuilder.productNavGraph(
                 navController.navigateToPartyDetail(partyId, route.source)
             },
             onNavigateToLogin = navController::navigateToLogin,
-            modifier = Modifier.padding(paddingValues),
+            modifier = Modifier.paddingWithoutBottomBar(paddingValues),
         )
     }
 }

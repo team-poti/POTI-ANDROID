@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
+import com.poti.android.core.common.extension.paddingWithoutBottomBar
 import com.poti.android.core.common.extension.slideComposable
 import com.poti.android.core.navigation.Route
 import com.poti.android.presentation.alarm.list.AlarmListRoute
@@ -37,8 +38,8 @@ fun NavGraphBuilder.alarmNavGraph(
             onPopBackStack = navController::popBackStack,
             navigateToSetting = navController::navigateToAlarmSetting,
             modifier = Modifier
-                .consumeWindowInsets(paddingValues)
-                .padding(paddingValues),
+                .paddingWithoutBottomBar(paddingValues)
+                .consumeWindowInsets(paddingValues),
         )
     }
 
