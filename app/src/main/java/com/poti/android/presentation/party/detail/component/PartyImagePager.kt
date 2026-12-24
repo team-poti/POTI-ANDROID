@@ -2,7 +2,6 @@ package com.poti.android.presentation.party.detail.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -38,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isUnspecified
+import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -49,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.util.lerp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
@@ -184,6 +185,9 @@ private class ZoomState {
     val isZoomed: Boolean
         get() = scale > MIN_SCALE
 
+    val isTransformed: Boolean
+        get() = isZoomed || offset != Offset.Zero
+
     var containerSize = Size.Zero
     var intrinsicSize = Size.Unspecified
     private var animationJob: Job? = null
@@ -207,12 +211,13 @@ private class ZoomState {
 
     fun animateToOriginal(scope: CoroutineScope) {
         stopAnimation()
+        val startScale = scale
+        val startOffset = offset
         animationJob = scope.launch {
-            launch {
-                Animatable(scale).animateTo(MIN_SCALE, spring()) { scale = value }
-            }
-            launch {
-                Animatable(offset, Offset.VectorConverter).animateTo(Offset.Zero, spring()) { offset = value }
+            Animatable(0f).animateTo(1f, spring()) {
+                val newScale = lerp(startScale, MIN_SCALE, value)
+                scale = newScale
+                offset = clampOffset(lerp(startOffset, Offset.Zero, value), newScale)
             }
         }
     }
@@ -268,12 +273,12 @@ private fun ZoomableImage(
                             zoomState.applyGesture(
                                 zoom = event.calculateZoom(),
                                 pan = event.calculatePan(),
-                                centroid = event.calculateCentroid(useCurrent = true),
+                                centroid = event.calculateCentroid(useCurrent = false),
                             )
                             event.changes.forEach { if (it.positionChanged()) it.consume() }
                         }
                     } while (event.changes.any { it.pressed })
-                    if (zoomState.isZoomed) {
+                    if (zoomState.isTransformed) {
                         zoomState.animateToOriginal(scope)
                     }
                 }
