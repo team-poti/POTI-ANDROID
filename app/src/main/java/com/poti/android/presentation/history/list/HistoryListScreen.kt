@@ -136,7 +136,9 @@ private fun HistoryListScreen(
                 ongoingCount = uiState.ongoingCount,
                 endedCount = uiState.endedCount,
                 onTabSelected = onTabChanged,
-                modifier = Modifier.padding(start = 16.dp),
+                modifier = Modifier
+                    .padding(start = 16.dp)
+                    .padding(vertical = 4.dp),
             )
 
             if (uiState.items.isEmpty()) {
