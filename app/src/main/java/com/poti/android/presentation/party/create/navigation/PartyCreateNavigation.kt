@@ -8,6 +8,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import com.poti.android.BuildConfig
+import com.poti.android.core.common.extension.paddingWithoutBottomBar
 import com.poti.android.core.common.extension.sharedViewModel
 import com.poti.android.core.common.extension.slideComposable
 import com.poti.android.core.navigation.Route
@@ -65,7 +66,7 @@ fun NavGraphBuilder.partyCreateNavGraph(
                 onNavigateToSearch = navController::navigateToPartyArtistSelect,
                 onNavigateToDetail = navController::navigateToPartyDetailFromCreate,
                 viewModel = viewModel,
-                modifier = Modifier.padding(paddingValues),
+                modifier = Modifier.paddingWithoutBottomBar(paddingValues),
             )
         }
         slideComposable<PartyCreateRoute.ArtistSelect> { entry ->
