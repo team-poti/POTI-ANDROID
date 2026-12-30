@@ -10,6 +10,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import com.poti.android.BuildConfig
+import com.poti.android.core.common.extension.paddingWithoutBottomBar
 import com.poti.android.core.common.extension.slideComposable
 import com.poti.android.core.designsystem.theme.PotiTheme
 import com.poti.android.core.navigation.Route
@@ -65,7 +66,7 @@ fun NavGraphBuilder.myPageNavGraph(
     ) {
         FavoriteArtistRoute(
             onPopBackStack = navController::popBackStack,
-            modifier = Modifier.padding(paddingValues),
+            modifier = Modifier.paddingWithoutBottomBar(paddingValues),
         )
     }
 }
