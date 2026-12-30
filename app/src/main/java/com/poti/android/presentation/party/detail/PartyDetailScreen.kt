@@ -2,13 +2,8 @@ package com.poti.android.presentation.party.detail
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -16,13 +11,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
 import com.poti.android.R
 import com.poti.android.core.common.extension.copyToClipboard
 import com.poti.android.core.common.extension.onSuccess
@@ -40,6 +33,7 @@ import com.poti.android.data.mock.UiMockData
 import com.poti.android.domain.model.party.PartyDetail
 import com.poti.android.presentation.party.detail.component.PartyDetailContent
 import com.poti.android.presentation.party.detail.component.PartyDetailHeaderInfo
+import com.poti.android.presentation.party.detail.component.PartyImagePager
 import com.poti.android.presentation.party.detail.component.PartyJoinBottomSheet
 import com.poti.android.presentation.party.detail.component.PartyParticipantsInfo
 import com.poti.android.presentation.party.detail.component.PartyShareBottomSheet
@@ -162,19 +156,7 @@ private fun PartyDetailScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState()),
         ) {
-            HorizontalPager(
-                state = rememberPagerState(pageCount = { partyDetail.images.size }),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(375f / 268f),
-            ) { page ->
-                AsyncImage(
-                    model = partyDetail.images[page].imageUrl,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
-                )
-            }
+            PartyImagePager(images = partyDetail.images)
 
             PartyDetailHeaderInfo(
                 partyDetail = partyDetail,
